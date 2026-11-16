@@ -72,9 +72,10 @@
     package = pkgs.ollama-cuda;
     # Keep in sync with contextWindow in ~/dotfiles/pi/agent/models.json
     environmentVariables = {
-      OLLAMA_CONTEXT_LENGTH = "65536";
-      # Flash attention + 8-bit KV cache roughly halve context memory,
-      # so 64K still fits on the 4090 alongside a 27B Q4 model.
+      # 48K is the largest that keeps qwen3.6:27b 100% on the 4090
+      # (64K spilled ~7-17% to CPU and cut tok/s roughly in half).
+      OLLAMA_CONTEXT_LENGTH = "49152";
+      # Flash attention + 8-bit KV cache roughly halve context memory.
       OLLAMA_FLASH_ATTENTION = "1";
       OLLAMA_KV_CACHE_TYPE = "q8_0";
     };
