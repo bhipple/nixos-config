@@ -30,7 +30,6 @@ in
   boot.initrd.luks.devices.root = {
     name = "root";
     device = "/dev/nvme0n1p2";
-    preLVM = true;
     allowDiscards = true;
   };
 
