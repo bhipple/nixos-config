@@ -1,6 +1,13 @@
 # Minimal base environment for all my Nix servers
 { pkgs, ... }:
 {
+  # Local nixos-unstable checkout, for packages that need to be newer than the
+  # system channel. Modules take it as an `unstable` argument.
+  _module.args.unstable = import /home/bhipple/git/nixos-unstable {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    config.allowUnfree = true;
+  };
+
   console = {
     font = "Lat2-Terminus16";
     keyMap = "us";

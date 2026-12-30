@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, unstable, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -69,7 +69,8 @@
 
   services.ollama = {
     enable = true;
-    package = pkgs.ollama-cuda;
+    # qwen4 needs ollama >= 0.40.21, newer than the system channel.
+    package = unstable.ollama-cuda;
     # Keep in sync with contextWindow in ~/dotfiles/pi/agent/models.json
     environmentVariables = {
       # 48K is the largest that keeps qwen3.6:27b 100% on the 4090
@@ -80,6 +81,7 @@
       OLLAMA_KV_CACHE_TYPE = "q8_0";
     };
     loadModels = [
+      "qwen4:35b-a3b"
       "qwen3.6:27b"
       "qwen3.6:35b-a3b"
     ];
